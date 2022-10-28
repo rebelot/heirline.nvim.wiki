@@ -44,3 +44,52 @@ local SearchResults = {
 
 ![Screenshot from 2022-04-27 16-50-27](https://user-images.githubusercontent.com/13056013/165534306-9c1facc4-9815-4e27-adda-3f0feb496ead.png)
 
+# Neotest and Overseer.nvim
+
+```lua
+local Overseer = {
+    condition = function()
+        local ok, _ = pcall(require, "overseer")
+        if ok then return true end
+    end,
+    init = function(self)
+        self.overseer = require("overseer")
+        self.tasks = self.overseer.task_list
+        self.STATUS = self.overseer.constants.STATUS
+    end,
+    static = {
+        symbols = {
+            ["FAILURE"] = "  ",
+            ["CANCELED"] = "  ",
+            ["SUCCESS"] = "  ",
+            ["RUNNING"] = " 省",
+        },
+        colors = {
+            ["FAILURE"] = "red",
+            ["CANCELED"] = "gray",
+            ["SUCCESS"] = "green",
+            ["RUNNING"] = "yellow",
+        },
+    },
+    {
+        condition = function(self) return #self.tasks.list_tasks() > 0 end,
+        {
+            provider = function(self)
+                local tasks_by_status = self.overseer.util.tbl_group_by(self.tasks.list_tasks({ unique = true }),
+                    "status")
+
+                for _, status in ipairs(self.STATUS.values) do
+                    local status_tasks = tasks_by_status[status]
+                    if self.symbols[status] and status_tasks then
+                        self.color = self.colors[status]
+                        return self.symbols[status]
+                    end
+                end
+            end,
+            hl = function(self) return { fg = self.color } end,
+        },
+    },
+}
+```
+
+![Screen Shot 2022-10-28 at 17 16 07](https://user-images.githubusercontent.com/9512444/198684577-5587fa50-9cf2-4454-8a77-9a3559feef16.gif)
