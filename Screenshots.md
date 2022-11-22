@@ -2,7 +2,7 @@ Screenshots
 
 # Yuriy Artemyev
 
-[Link to source](https://github.com/anuvyklack/dotfiles/tree/master/roles/neovim/files/lua/plugins-config/heirline)
+[Link to source](https://github.com/anuvyklack/dotfiles/tree/main/roles/neovim/files/lua/anuvyklack/heirline)
 This statusline is impressed with [doom-modeline](https://github.com/seagle0128/doom-modeline)
 
 ## Owerview
