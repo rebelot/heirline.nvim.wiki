@@ -93,3 +93,18 @@ local Overseer = {
 ```
 
 ![Screen Shot 2022-10-28 at 17 16 07](https://user-images.githubusercontent.com/9512444/198684577-5587fa50-9cf2-4454-8a77-9a3559feef16.gif)
+
+# Lazy plugin manager
+
+```lua
+local Lazy = {
+    condition = require("lazy.status").has_updates,
+    update = { "User", pattern = "LazyUpdate" },
+    provider = function() return "  " .. require("lazy.status").updates() .. " " end,
+    on_click = {
+      callback = function() require("lazy").update() end,
+      name = "update_plugins",
+    },
+    hl = { fg = "gray" },
+  }
+```
